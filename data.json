@@ -1,0 +1,15 @@
+[
+  {
+    "titre": "Python débutant",
+    "auteur": "A. Programmer",
+    "ISBN": "123-456",
+    "type": "Livre"
+  },
+  {
+    "titre": "IA avancée",
+    "auteur": "B. Programmer",
+    "ISBN": "789-456",
+    "type": "LivreNumerique",
+    "taille_fichier": 2056
+  }
+]
