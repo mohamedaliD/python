@@ -1,6 +1,7 @@
 import models
 import json
 import csv
+import exception
 
 class file_manager(models.Bibliotheque):
     def exporter_csv(self, fichier="output.csv"):
@@ -62,4 +63,4 @@ class file_manager(models.Bibliotheque):
             
             print(f" Chargement terminé depuis {fichier}")
         except FileNotFoundError:
-            print(" Fichier JSON introuvable.")
+            raise exception.ErreurBibliotheque("Le fichier n esxiste pas",code_error = 1001)
