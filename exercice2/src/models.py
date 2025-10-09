@@ -1,17 +1,20 @@
-
-
-
 class Livre:
-    def __init__(self, titre, auteur, ISBN):
+    def __init__(self, titre, auteur, isbn):
+        if not titre or not isbn:
+            raise ValueError("Le titre et l'ISBN sont obligatoires")
         self.titre = titre
         self.auteur = auteur 
-        self.ISBN = ISBN
+        self.isbn = isbn
+
+    def __eq__(self, other):
+        return isinstance(other, Livre) and self.isbn == other.isbn
 
 
 class LivreNumerique(Livre):
-    def __init__(self, titre, auteur, ISBN, taille_fichier):
-        super().__init__(titre, auteur, ISBN)
+    def __init__(self, titre, auteur, isbn, taille_fichier, annee_publication):
+        super().__init__(titre, auteur, isbn)
         self.taille_fichier = taille_fichier
+        self.annee_publication = annee_publication
 
 
 
@@ -36,18 +39,16 @@ class Bibliotheque:
         if not self.liste_livres:
             return f"Bibliothèque '{self.nom}' est vide."
         livres_str = "\n".join(
-            f"- {livre.titre} {livre.auteur} ({livre.ISBN})" 
+            f"- {livre.titre} ({livre.auteur}, {livre.isbn})"
             for livre in self.liste_livres
         )
-        return f"Bibliothèque '{self.nom}' contient les livres suivants:\n{livres_str}"
+        return f"Bibliothèque '{self.nom}' contient les livres suivants :\n{livres_str}"
     
-    def supprimer_ISBN(self, ISBN):
+    def supprimer_ISBN(self, isbn):
         for livre in self.liste_livres:
-            if ISBN == livre.ISBN:
+            if isbn == livre.isbn:
                 self.liste_livres.remove(livre)
-                print(f"Livre avec ISBN {ISBN} supprimé.")
+                print(f"Livre avec ISBN {isbn} supprimé.")
                 return
-        print("Aucun livre trouvé avec ce ISBN.")
+        print("Aucun livre trouvé avec cet ISBN.")
 
-   
-    
